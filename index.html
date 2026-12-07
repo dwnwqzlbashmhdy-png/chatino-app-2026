@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>چتینو | Chatino</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma;background:#f1f7f7;color:#173438}
+header{background:#087f83;color:white;padding:22px;border-radius:0 0 25px 25px}
+header h1{margin:0}
+header p{font-size:12px}
+.search,input{padding:13px;border:1px solid #ddd;border-radius:12px;width:100%;margin-top:10px}
+nav{position:fixed;bottom:0;background:white;width:100%;display:flex;justify-content:space-around;padding:14px 0}
+nav button{border:0;background:none;color:#087f83;font-size:12px}
+main{padding:18px 14px 85px}
+.page{display:none}
+.page.active{display:block}
+h3{font-size:17px}
+.item{background:white;border-radius:15px;padding:14px;margin:10px 0;display:flex;align-items:center;gap:12px;cursor:pointer}
+.avatar{width:48px;height:48px;border-radius:16px;background:#d9f0e9;display:grid;place-items:center;font-size:24px}
+.info{flex:1}
+.info p{font-size:11px;color:#829394;margin-bottom:0}
+button.primary{background:#078a86;color:white;border:0;padding:13px;border-radius:12px}
+.card{background:white;padding:17px;border-radius:17px;margin:12px 0}
+#chat{display:none;position:fixed;inset:0;background:#f1f7f7;z-index:10;flex-direction:column}
+.chathead{background:#078a86;color:white;padding:16px;display:flex;gap:15px;align-items:center}
+.messages{flex:1;overflow:auto;padding:15px}
+.msg{background:white;padding:12px;border-radius:13px;margin:9px 0;width:fit-content;max-width:85%}
+.mine{background:#c9eee4;margin-right:auto}
+.send{display:flex;padding:10px;background:white;gap:8px}
+.send input{flex:1;margin:0}
+.profile{text-align:center;padding:25px}
+.bigavatar{font-size:55px}
+</style>
+</head>
+<body>
+<header>
+<h1>✉ چتینو</h1>
+<p>ارتباطی ساده، سریع و دوست‌داشتنی</p>
+</header>
+<main>
+<section id="home" class="page active">
+<h3>گفتگوهای من 💬</h3>
+<input class="search" placeholder="جستجوی گفتگوها" oninput="filter(this.value)">
+<div id="chats"></div>
+</section>
+<section id="contacts" class="page">
+<h3>مخاطبین 👥</h3>
+<div id="contactsList"></div>
+</section>
+<section id="groups" class="page">
+<h3>گروه‌ها و کانال‌ها</h3>
+<div class="card">
+<input id="groupName" placeholder="نام گروه">
+<button class="primary" onclick="addGroup()">ساخت گروه جدید</button>
+</div>
+<div id="groupsList"></div>
+</section>
+<section id="profile" class="page">
+<div class="card profile">
+<div class="bigavatar">👤</div>
+<h2 id="myName">کاربر چتینو</h2>
+<p id="myPhone">شماره موبایل</p>
+<input id="newName" placeholder="نام جدید">
+<button class="primary" onclick="changeName()">ذخیره پروفایل</button>
+</div>
+</section>
+<section id="settings" class="page">
+<h3>تنظیمات ⚙️</h3>
+<div class="card">
+<label><input type="checkbox" onchange="dark(this.checked)"> حالت تاریک</label>
+</div>
+<div class="card">🔐 حریم خصوصی</div>
+<div class="card">🔔 اعلان‌ها</div>
+<div class="card">ℹ️ درباره چتینو - نسخه ۱.۰</div>
+</section>
+</main>
+<nav>
+<button onclick="page('home')">💬<br>گفتگوها</button>
+<button onclick="page('contacts')">👥<br>مخاطبین</button>
+<button onclick="page('groups')">📢<br>گروه‌ها</button>
+<button onclick="page('profile')">👤<br>پروفایل</button>
+<button onclick="page('settings')">⚙️<br>تنظیمات</button>
+</nav>
+<div id="chat">
+<div class="chathead">
+<button onclick="closeChat()">⬅</button>
+<strong id="chatTitle">گفتگو</strong>
+</div>
+<div class="messages" id="messages"></div>
+<div class="send">
+<input id="message" placeholder="پیامت را بنویس..." onkeydown="if(event.key==='Enter')send()">
+<button class="primary" onclick="send()">➤</button>
+</div>
+</div>
+<script>
+let people=[
+{name:"علی رضایی",emoji:"👨🏻",last:"سلام خوبی؟",messages:[]},
+{name:"سارا محمدی",emoji:"👩🏻",last:"سلام 🌸",messages:[]},
+{name:"امیر احمدی",emoji:"🧑🏻",last:"فردا می‌بینمت",messages:[]},
+{name:"مریم",emoji:"👩🏼",last:"ممنون ❤️",messages:[]},
+{name:"رضا کریمی",emoji:"👨🏽",last:"باشه حتماً",messages:[]}
+];
+let selected=null;
+function page(id){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+if(id==="contacts")renderContacts();
+}
+function renderChats(){
+document.getElementById("chats").innerHTML=people.map((p,i)=>`
+<div class="item" data-name="${p.name}" onclick="openChat(${i})">
+<div class="avatar">${p.emoji}</div>
+<div class="info"><strong>${p.name}</strong><p>${p.last}</p></div>
+</div>`).join("");
+}
+function filter(q){
+document.querySelectorAll("#chats .item").forEach(x=>{
+x.style.display=x.dataset.name.includes(q)?"flex":"none";
+});
+}
+function renderContacts(){
+document.getElementById("contactsList").innerHTML=people.map((p,i)=>`
+<div class="item" onclick="openChat(${i})">
+<div class="avatar">${p.emoji}</div>
+<div class="info"><strong>${p.name}</strong><p>شروع گفتگو</p></div>
+</div>`).join("");
+}
+function openChat(i){
+selected=i;
+document.getElementById("chatTitle").textContent=people[i].name;
+document.getElementById("chat").style.display="flex";
+renderMessages();
+}
+function closeChat(){document.getElementById("chat").style.display="none"}
+function renderMessages(){
+document.getElementById("messages").innerHTML=people[selected].messages.map(m=>
+`<div class="msg ${m.mine?'mine':''}">${escapeHTML(m.text)}</div>`).join("");
+document.getElementById("messages").scrollTop=999999;
+}
+function send(){
+let input=document.getElementById("message");
+let t=input.value.trim();
+if(!t||selected===null)return;
+people[selected].messages.push({text:t,mine:true});
+people[selected].last=t;
+input.value="";
+renderMessages();
+renderChats();
+}
+function addGroup(){
+let input=document.getElementById("groupName");
+let name=input.value.trim();
+if(!name)return;
+let d=document.createElement("div");
+d.className="card";
+d.textContent="👥 "+name;
+document.getElementById("groupsList").appendChild(d);
+input.value="";
+}
+function changeName(){
+let n=document.getElementById("newName").value.trim();
+if(n)document.getElementById("myName").textContent=n;
+}
+function dark(on){
+document.body.style.background=on?"#142328":"#f1f7f7";
+document.body.style.color=on?"white":"#173438";
+document.querySelectorAll(".card,.item,nav").forEach(x=>{
+x.style.background=on?"#20363b":"white";
+x.style.color=on?"white":"#173438";
+});
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+renderChats();
+renderContacts();
+</script>
+</body>
+</html>
