@@ -6,822 +6,490 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1677e8">
 <title>چتینو | Chatino</title>
-
 <style>
-:root{
- --blue:#1677e8;
- --blue2:#0864ce;
- --bg:#f1f5fb;
- --surface:#fff;
- --text:#172b45;
- --muted:#8292a8;
- --border:#e7edf5;
- --bubble:#e4efff;
- --danger:#e34c58;
- --font:15px;
-}
+:root{--blue:#1677e8;--blue2:#0864ce;--bg:#f1f5fb;--surface:#fff;--text:#172b45;--muted:#8292a8;--border:#e7edf5;--bubble:#e4efff;--danger:#e34c58;--font:15px}
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Tahoma,Arial;
- background:var(--bg);
- color:var(--text);
- font-size:var(--font);
-}
-button,input,select{font-family:inherit}
-button{cursor:pointer}
-.screen{display:none;min-height:100vh}
-.screen.active{display:flex}
-.center{
- align-items:center;
- justify-content:center;
- padding:22px;
-}
-.welcome{
- background:linear-gradient(145deg,#073b83,#1677e8,#48a9ff);
- color:white;
- text-align:center;
-}
+body{margin:0;font-family:Tahoma,Arial;background:var(--bg);color:var(--text);font-size:var(--font)}
+button,input,select{font-family:inherit}button{cursor:pointer}
+.screen{display:none;min-height:100vh}.screen.active{display:flex}
+.center{align-items:center;justify-content:center;padding:22px}
+.welcome{background:linear-gradient(145deg,#073b83,#1677e8,#48a9ff);color:white;text-align:center}
 .welcome-box{width:100%;max-width:430px}
-.logo{
- width:92px;height:92px;border-radius:28px;
- background:#ffffff20;
- display:grid;place-items:center;
- font-size:48px;margin:0 auto 22px;
- border:1px solid #ffffff50;
-}
-.welcome h1{font-size:38px;margin:8px}
-.welcome p{line-height:2;color:#e5f1ff}
-.features{
- background:#ffffff19;
- border:1px solid #ffffff40;
- border-radius:20px;
- padding:17px;
- line-height:2.7;
- margin:22px 0;
- text-align:right;
-}
+.logo{width:92px;height:92px;border-radius:28px;background:#ffffff20;display:grid;place-items:center;font-size:48px;margin:0 auto 22px;border:1px solid #ffffff50}
+.welcome h1{font-size:38px;margin:8px}.welcome p{line-height:2;color:#e5f1ff}
+.features{background:#ffffff19;border:1px solid #ffffff40;border-radius:20px;padding:17px;line-height:2.7;margin:22px 0;text-align:right}
 .creator{margin-top:24px;font-weight:bold}
-.btn{
- background:var(--blue);
- color:white;
- border:0;
- border-radius:13px;
- padding:14px 18px;
- font-size:14px;
-}
-.btn:disabled{opacity:.6}
-.btn.white{background:white;color:var(--blue);width:100%}
-.loginbox{
- background:var(--surface);
- color:var(--text);
- width:100%;max-width:400px;
- border-radius:24px;
- padding:25px;
- text-align:center;
- box-shadow:0 12px 40px #173b6815;
-}
+.btn{background:var(--blue);color:white;border:0;border-radius:13px;padding:14px 18px;font-size:14px}
+.btn:disabled{opacity:.6}.btn.white{background:white;color:var(--blue);width:100%}
+.loginbox{background:var(--surface);color:var(--text);width:100%;max-width:400px;border-radius:24px;padding:25px;text-align:center;box-shadow:0 12px 40px #173b6815}
 .loginbox h2{color:var(--blue)}
-.field{
- width:100%;
- padding:14px;
- margin:10px 0;
- border:1px solid var(--border);
- border-radius:12px;
- background:var(--surface);
- color:var(--text);
- font-size:15px;
-}
+.field{width:100%;padding:14px;margin:10px 0;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-size:15px}
 .error{color:var(--danger);font-size:12px;line-height:2}
 #application{display:none;min-height:100vh}
-header{
- background:var(--surface);
- padding:17px 17px 12px;
- position:sticky;top:0;z-index:3;
- border-bottom:1px solid var(--border);
-}
+header{background:var(--surface);padding:17px 17px 12px;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--border)}
 .toprow{display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:23px;font-weight:bold;color:var(--blue)}
-.brand small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+.brand{font-size:23px;font-weight:bold;color:var(--blue)}.brand small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
 .header-actions{display:flex;gap:8px}
-.iconbtn{
- border:0;background:var(--bg);color:var(--blue);
- width:40px;height:40px;border-radius:14px;
- font-size:18px;
-}
+.iconbtn{border:0;background:var(--bg);color:var(--blue);width:40px;height:40px;border-radius:14px;font-size:18px}
 .searchbox{position:relative;margin-top:15px}
-.searchbox input{
- width:100%;border:0;border-radius:13px;
- background:var(--bg);padding:13px 42px 13px 12px;
- color:var(--text);outline:none;
-}
+.searchbox input{width:100%;border:0;border-radius:13px;background:var(--bg);padding:13px 42px 13px 12px;color:var(--text);outline:none}
 .searchbox span{position:absolute;right:14px;top:11px}
 main{padding:15px 13px 90px;max-width:700px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-.sectiontitle{
- font-size:16px;font-weight:bold;
- margin:8px 4px 15px;
-}
-.chatitem{
- display:flex;align-items:center;gap:12px;
- background:var(--surface);
- border-radius:17px;padding:12px;
- margin:9px 0;cursor:pointer;
- border:1px solid var(--border);
-}
-.avatar{
- width:51px;height:51px;flex-shrink:0;
- border-radius:18px;background:#dceaff;
- display:grid;place-items:center;font-size:25px;
- position:relative;
-}
-.online:after{
- content:"";position:absolute;
- width:10px;height:10px;border-radius:50%;
- background:#20c77a;bottom:0;left:0;
- border:2px solid white;
-}
-.chatinfo{flex:1;min-width:0}
-.chatname{font-weight:bold;font-size:14px}
-.lastmsg{
- font-size:12px;color:var(--muted);
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
- margin-top:7px;
-}
+.page{display:none}.page.active{display:block}
+.sectiontitle{font-size:16px;font-weight:bold;margin:8px 4px 15px}
+.chatitem{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:17px;padding:12px;margin:9px 0;cursor:pointer;border:1px solid var(--border)}
+.avatar{width:51px;height:51px;flex-shrink:0;border-radius:18px;background:#dceaff;display:grid;place-items:center;font-size:25px;position:relative}
+.online:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#20c77a;bottom:0;left:0;border:2px solid white}
+.chatinfo{flex:1;min-width:0}.chatname{font-weight:bold;font-size:14px}
+.lastmsg{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:7px}
 .chatmeta{text-align:left;font-size:10px;color:var(--muted)}
-.unread{
- display:inline-grid;place-items:center;
- min-width:20px;height:20px;
- background:var(--blue);color:white;
- border-radius:20px;padding:0 5px;
- margin-top:7px;font-size:10px;
-}
-.bottomnav{
- position:fixed;bottom:0;right:0;left:0;
- display:flex;justify-content:space-around;
- background:var(--surface);
- border-top:1px solid var(--border);
- padding:9px 3px calc(9px + env(safe-area-inset-bottom));
- z-index:5;
-}
-.bottomnav button{
- border:0;background:none;color:var(--muted);
- font-size:10px;min-width:55px;
-}
+.unread{display:inline-grid;place-items:center;min-width:20px;height:20px;background:var(--blue);color:white;border-radius:20px;padding:0 5px;margin-top:7px;font-size:10px}
+.bottomnav{position:fixed;bottom:0;right:0;left:0;display:flex;justify-content:space-around;background:var(--surface);border-top:1px solid var(--border);padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.bottomnav button{border:0;background:none;color:var(--muted);font-size:10px;min-width:55px}
 .bottomnav button span{display:block;font-size:21px;margin-bottom:5px}
 .bottomnav button.active{color:var(--blue);font-weight:bold}
-.fab{
- position:fixed;bottom:88px;left:19px;
- width:55px;height:55px;border-radius:19px;
- border:0;background:var(--blue);color:white;
- font-size:25px;box-shadow:0 7px 20px #1677e850;
-}
-.card{
- background:var(--surface);
- border:1px solid var(--border);
- border-radius:17px;
- padding:16px;margin:11px 0;
-}
-.row{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;
-}
-.setting{
- display:flex;align-items:center;gap:12px;
- padding:14px 2px;border-bottom:1px solid var(--border);
-}
+.fab{position:fixed;bottom:88px;left:19px;width:55px;height:55px;border-radius:19px;border:0;background:var(--blue);color:white;font-size:25px;box-shadow:0 7px 20px #1677e850}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:16px;margin:11px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.setting{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--border)}
 .setting:last-child{border:0}
-.settingicon{
- width:39px;height:39px;border-radius:13px;
- background:var(--bg);display:grid;place-items:center;
- font-size:18px;
-}
-.settinginfo{flex:1}
-.settinginfo strong{font-size:13px}
-.settinginfo p{font-size:11px;color:var(--muted);margin:5px 0 0}
-.switch{
- appearance:none;width:43px;height:24px;
- background:#cbd5e1;border-radius:20px;
- position:relative;cursor:pointer;flex-shrink:0;
-}
+.settingicon{width:39px;height:39px;border-radius:13px;background:var(--bg);display:grid;place-items:center;font-size:18px}
+.settinginfo{flex:1}.settinginfo strong{font-size:13px}.settinginfo p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.switch{appearance:none;width:43px;height:24px;background:#cbd5e1;border-radius:20px;position:relative;cursor:pointer;flex-shrink:0}
 .switch:checked{background:var(--blue)}
-.switch:after{
- content:"";position:absolute;top:3px;right:3px;
- width:18px;height:18px;border-radius:50%;
- background:white;transition:.2s;
-}
+.switch:after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:white;transition:.2s}
 .switch:checked:after{right:22px}
-select{
- padding:10px;border:1px solid var(--border);
- border-radius:10px;background:var(--surface);color:var(--text);
-}
+select{padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)}
 .profilehead{text-align:center;padding:20px}
-.bigavatar{
- width:90px;height:90px;border-radius:30px;
- background:#dceaff;display:grid;place-items:center;
- font-size:43px;margin:0 auto 12px;
-}
+.bigavatar{width:90px;height:90px;border-radius:30px;background:#dceaff;display:grid;place-items:center;font-size:43px;margin:0 auto 12px}
 .danger{background:#fff0f1;color:var(--danger);border:0}
-#chat{
- display:none;position:fixed;inset:0;z-index:10;
- background:var(--bg);flex-direction:column;
-}
-.chatheader{
- background:var(--surface);padding:12px;
- display:flex;align-items:center;gap:12px;
- border-bottom:1px solid var(--border);
-}
+#chat{display:none;position:fixed;inset:0;z-index:10;background:var(--bg);flex-direction:column}
+.chatheader{background:var(--surface);padding:12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
 .chatheader button{border:0;background:none;font-size:21px;color:var(--blue)}
-.chatbody{
- flex:1;overflow-y:auto;padding:16px;
- background:
- radial-gradient(#d5e4f3 1px,transparent 1px);
- background-size:20px 20px;
-}
-.msg{
- width:fit-content;max-width:82%;
- background:var(--surface);
- padding:12px 14px;border-radius:16px 16px 16px 4px;
- margin:10px 0;font-size:14px;line-height:1.8;
- box-shadow:0 2px 6px #00000008;
-}
-.msg.mine{
- background:var(--bubble);
- margin-right:auto;
- border-radius:16px 16px 4px 16px;
-}
+.chatbody{flex:1;overflow-y:auto;padding:16px;background:radial-gradient(#d5e4f3 1px,transparent 1px);background-size:20px 20px}
+.msg{width:fit-content;max-width:82%;background:var(--surface);padding:12px 14px;border-radius:16px 16px 16px 4px;margin:10px 0;font-size:14px;line-height:1.8;box-shadow:0 2px 6px #00000008}
+.msg.mine{background:var(--bubble);margin-right:auto;border-radius:16px 16px 4px 16px}
 .msg small{display:block;text-align:left;color:var(--muted);font-size:9px}
-.chatinput{
- background:var(--surface);padding:10px;
- display:flex;gap:8px;
- padding-bottom:calc(10px + env(safe-area-inset-bottom));
-}
-.chatinput input{
- flex:1;min-width:0;border:0;
- background:var(--bg);padding:13px;border-radius:15px;
- color:var(--text);outline:none;
-}
-.sendbtn{
- border:0;background:var(--blue);color:white;
- width:47px;border-radius:15px;font-size:19px;
-}
+.chatinput{background:var(--surface);padding:10px;display:flex;gap:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.chatinput input{flex:1;min-width:0;border:0;background:var(--bg);padding:13px;border-radius:15px;color:var(--text);outline:none}
+.sendbtn{border:0;background:var(--blue);color:white;width:47px;border-radius:15px;font-size:19px}
 .empty{text-align:center;padding:35px;color:var(--muted);font-size:13px}
-body.dark{
- --bg:#101d2c;--surface:#18283a;
- --text:#edf4ff;--muted:#9aabc0;
- --border:#2a3c50;--bubble:#244a78;
-}
-body.dark .avatar{background:#294663}
-body.dark .online:after{border-color:#18283a}
-body.dark .danger{background:#49272d}
+body.dark{--bg:#101d2c;--surface:#18283a;--text:#edf4ff;--muted:#9aabc0;--border:#2a3c50;--bubble:#244a78}
+body.dark .avatar{background:#294663}body.dark .online:after{border-color:#18283a}body.dark .danger{background:#49272d}
 </style>
 </head>
-
 <body>
 
-<!-- خوش آمدگویی -->
 <section id="welcome" class="screen center welcome active">
- <div class="welcome-box">
-  <div class="logo">✉</div>
-  <h1>چتینو</h1>
-  <h2>خوش آمدین ❤️</h2>
-  <p>به دنیای ارتباطات و دوستی خوش آمدید.</p>
-  <div class="features">
-   💬 گفتگوی خصوصی<br>
-   👥 گروه‌ها و ارتباط با دوستان<br>
-   📸 اشتراک‌گذاری لحظات<br>
-   🔐 تجربه ارتباطی امن‌تر
-  </div>
-  <button class="btn white" onclick="showScreen('login')">
-   شروع کنید
-  </button>
-  <div class="creator">سازنده: محمد دونوقزلباش</div>
-  <p>Chatino © 2026</p>
- </div>
+<div class="welcome-box">
+<div class="logo">✉</div><h1>چتینو</h1><h2>خوش آمدین ❤️</h2>
+<p>به دنیای ارتباطات و دوستی خوش آمدید.</p>
+<div class="features">💬 گفتگوی خصوصی<br>👥 گروه‌ها و ارتباط با دوستان<br>📸 اشتراک‌گذاری لحظات<br>🔐 تجربه ارتباطی امن‌تر</div>
+<button class="btn white" onclick="showScreen('login')">شروع کنید</button>
+<div class="creator">سازنده: محمد دونوقزلباش</div><p>Chatino © 2026</p>
+</div>
 </section>
 
-<!-- ورود -->
 <section id="login" class="screen center">
- <div class="loginbox">
-  <div style="font-size:43px">✉️</div>
-  <h2>ورود به چتینو</h2>
-  <p>شماره موبایل خود را وارد کنید.</p>
-  <input class="field" id="phone" type="tel"
-   placeholder="شماره موبایل" autocomplete="tel">
-  <button class="btn" style="width:100%" onclick="requestOTP()">
-   دریافت کد تأیید
-  </button>
-  <p class="error" id="loginError"></p>
- </div>
+<div class="loginbox">
+<div style="font-size:43px">✉️</div><h2>ورود به چتینو</h2>
+<p>شماره موبایل خود را وارد کنید.</p>
+<input class="field" id="phone" type="tel" placeholder="شماره موبایل" autocomplete="tel">
+<button class="btn" style="width:100%" onclick="requestOTP()">دریافت کد تأیید</button>
+<p class="error" id="loginError"></p>
+</div>
 </section>
 
-<!-- تأیید -->
 <section id="verification" class="screen center">
- <div class="loginbox">
-  <div style="font-size:40px">🔐</div>
-  <h2>تأیید شماره</h2>
-  <p id="phoneText"></p>
-  <input class="field" id="otp" maxlength="6"
-   inputmode="numeric" placeholder="کد ۶ رقمی">
-  <button class="btn" style="width:100%" onclick="verifyOTP()">
-   تأیید و ورود
-  </button>
-  <button class="btn" style="background:none;color:var(--blue)"
-   onclick="showScreen('login')">تغییر شماره</button>
-  <p class="error" id="verifyError"></p>
- </div>
+<div class="loginbox">
+<div style="font-size:40px">🔐</div><h2>تأیید شماره</h2>
+<p id="phoneText"></p>
+<input class="field" id="otp" maxlength="6" inputmode="numeric" placeholder="کد ۶ رقمی">
+<button class="btn" style="width:100%" onclick="verifyOTP()">تأیید و ورود</button>
+<button class="btn" style="background:none;color:var(--blue)" onclick="showScreen('login')">تغییر شماره</button>
+<p class="error" id="verifyError"></p>
+</div>
 </section>
 
-<!-- برنامه -->
 <div id="application">
-
 <header>
- <div class="toprow">
-  <div class="brand">✉ چتینو<small>پیام‌رسان شما</small></div>
-  <div class="header-actions">
-   <button class="iconbtn" onclick="page('settings')">⚙️</button>
-   <button class="iconbtn" onclick="page('profile')">👤</button>
-  </div>
- </div>
- <div class="searchbox">
-  <span>🔍</span>
-  <input id="search" placeholder="جستجوی گفتگو یا مخاطب..."
-   oninput="renderChats()">
- </div>
+<div class="toprow">
+<div class="brand">✉ چتینو<small>پیام‌رسان شما</small></div>
+<div class="header-actions">
+<button class="iconbtn" onclick="page('settings')">⚙️</button>
+<button class="iconbtn" onclick="page('profile')">👤</button>
+</div>
+</div>
+<div class="searchbox">
+<span>🔍</span>
+<input id="search" placeholder="جستجوی گفتگو یا مخاطب..." oninput="renderChats()">
+</div>
 </header>
 
 <main>
-
 <section id="home" class="page active">
- <div class="sectiontitle">گفتگوها 💬</div>
- <div id="chats"></div>
+<div class="sectiontitle">گفتگوها 💬</div>
+<div id="chats"></div>
 </section>
 
 <section id="contacts" class="page">
- <div class="sectiontitle">مخاطبین 👥</div>
- <div id="contactsList"></div>
+<div class="sectiontitle">مخاطبین 👥</div>
+<div id="contactsList"></div>
 </section>
 
 <section id="groups" class="page">
- <div class="sectiontitle">گروه‌ها و کانال‌ها</div>
- <div class="card">
-  <input class="field" id="groupName" placeholder="نام گروه">
-  <button class="btn" style="width:100%" onclick="addGroup()">
-   + ساخت گروه
-  </button>
- </div>
- <div id="groupsList"></div>
+<div class="sectiontitle">گروه‌ها و کانال‌ها</div>
+<div class="card">
+<input class="field" id="groupName" placeholder="نام گروه">
+<button class="btn" style="width:100%" onclick="addGroup()">+ ساخت گروه</button>
+</div>
+<div id="groupsList"></div>
 </section>
 
 <section id="profile" class="page">
- <div class="card profilehead">
-  <div class="bigavatar">👤</div>
-  <h2 id="myName">کاربر چتینو</h2>
-  <p id="myPhone" style="color:var(--muted)"></p>
-  <input class="field" id="newName" placeholder="نام نمایشی جدید">
-  <button class="btn" style="width:100%" onclick="changeName()">
-   ذخیره تغییرات
-  </button>
- </div>
- <div class="card">
-  <div class="row"><strong>حساب کاربری</strong><span>💙</span></div>
-  <p style="font-size:12px;color:var(--muted)">پروفایل شما در چتینو</p>
- </div>
- <button class="btn danger" style="width:100%" onclick="logout()">
-  خروج از حساب
- </button>
+<div class="card profilehead">
+<div class="bigavatar">👤</div>
+<h2 id="myName">کاربر چتینو</h2>
+<p id="myPhone" style="color:var(--muted)"></p>
+<input class="field" id="newName" placeholder="نام نمایشی جدید">
+<button class="btn" style="width:100%" onclick="changeName()">ذخیره تغییرات</button>
+</div>
+<div class="card">
+<div class="row"><strong>حساب کاربری</strong><span>💙</span></div>
+<p style="font-size:12px;color:var(--muted)">پروفایل شما در چتینو</p>
+</div>
+<button class="btn danger" style="width:100%" onclick="logout()">خروج از حساب</button>
 </section>
 
 <section id="settings" class="page">
- <div class="sectiontitle">تنظیمات ⚙️</div>
+<div class="sectiontitle">تنظیمات ⚙️</div>
+<div class="card">
+<strong>🎨 ظاهر برنامه</strong>
+<div class="setting">
+<div class="settingicon">🌙</div>
+<div class="settinginfo"><strong>حالت تاریک</strong><p>تغییر تم برنامه</p></div>
+<input class="switch" type="checkbox" id="darkMode" onchange="setDark(this.checked)">
+</div>
+<div class="setting">
+<div class="settingicon">🔠</div>
+<div class="settinginfo"><strong>اندازه نوشته</strong><p>تنظیم اندازه متن برنامه</p></div>
+<select id="fontSize" onchange="setFont(this.value)">
+<option value="14">کوچک</option>
+<option value="15">معمولی</option>
+<option value="17">بزرگ</option>
+<option value="19">خیلی بزرگ</option>
+</select>
+</div>
+</div>
 
- <div class="card">
-  <strong>🎨 ظاهر برنامه</strong>
+<div class="card">
+<strong>🔔 اعلان‌ها</strong>
+<div class="setting">
+<div class="settingicon">🔔</div>
+<div class="settinginfo"><strong>اعلان پیام‌ها</strong><p>اجازه اعلان در مرورگر</p></div>
+<input class="switch" type="checkbox" id="notifications" onchange="setNotifications(this.checked)">
+</div>
+<div class="setting">
+<div class="settingicon">🔊</div>
+<div class="settinginfo"><strong>صدای اعلان</strong><p>فعال یا غیرفعال کردن صدای پیام</p></div>
+<input class="switch" type="checkbox" id="sound" onchange="saveSetting('sound',this.checked)">
+</div>
+</div>
 
-  <div class="setting">
-   <div class="settingicon">🌙</div>
-   <div class="settinginfo">
-    <strong>حالت تاریک</strong>
-    <p>تغییر تم برنامه</p>
-   </div>
-   <input class="switch" type="checkbox" id="darkMode"
-    onchange="setDark(this.checked)">
-  </div>
+<div class="card">
+<strong>🔐 حریم خصوصی</strong>
+<div class="setting">
+<div class="settingicon">🟢</div>
+<div class="settinginfo"><strong>نمایش وضعیت آنلاین</strong><p>نمایش وضعیت فعالیت شما</p></div>
+<input class="switch" type="checkbox" id="online" onchange="saveSetting('online',this.checked)">
+</div>
+<div class="setting">
+<div class="settingicon">✓</div>
+<div class="settinginfo"><strong>رسید خواندن پیام</strong><p>نمایش وضعیت خوانده شدن پیام</p></div>
+<input class="switch" type="checkbox" id="readReceipts" onchange="saveSetting('readReceipts',this.checked)">
+</div>
+</div>
 
-  <div class="setting">
-   <div class="settingicon">🔠</div>
-   <div class="settinginfo">
-    <strong>اندازه نوشته</strong>
-    <p>تنظیم اندازه متن برنامه</p>
-   </div>
-   <select id="fontSize" onchange="setFont(this.value)">
-    <option value="14">کوچک</option>
-    <option value="15">معمولی</option>
-    <option value="17">بزرگ</option>
-    <option value="19">خیلی بزرگ</option>
-   </select>
-  </div>
- </div>
+<div class="card">
+<strong>🌐 زبان برنامه</strong>
+<div class="setting">
+<div class="settinginfo"><strong>زبان</strong><p>زبان فعلی رابط کاربری</p></div>
+<select id="language" onchange="setLanguage(this.value)">
+<option value="fa">فارسی</option>
+<option value="en">English (در نسخه بعدی)</option>
+</select>
+</div>
+</div>
 
- <div class="card">
-  <strong>🔔 اعلان‌ها</strong>
-
-  <div class="setting">
-   <div class="settingicon">🔔</div>
-   <div class="settinginfo">
-    <strong>اعلان پیام‌ها</strong>
-    <p>اجازه اعلان در مرورگر</p>
-   </div>
-   <input class="switch" type="checkbox" id="notifications"
-    onchange="setNotifications(this.checked)">
-  </div>
-
-  <div class="setting">
-   <div class="settingicon">🔊</div>
-   <div class="settinginfo">
-    <strong>صدای اعلان</strong>
-    <p>فعال یا غیرفعال کردن صدای پیام</p>
-   </div>
-   <input class="switch" type="checkbox" id="sound"
-    onchange="saveSetting('sound',this.checked)">
-  </div>
- </div>
-
- <div class="card">
-  <strong>🔐 حریم خصوصی</strong>
-
-  <div class="setting">
-   <div class="settingicon">🟢</div>
-   <div class="settinginfo">
-    <strong>نمایش وضعیت آنلاین</strong>
-    <p>نمایش وضعیت فعالیت شما</p>
-   </div>
-   <input class="switch" type="checkbox" id="online"
-    onchange="saveSetting('online',this.checked)">
-  </div>
-
-  <div class="setting">
-   <div class="settingicon">✓</div>
-   <div class="settinginfo">
-    <strong>رسید خواندن پیام</strong>
-    <p>نمایش وضعیت خوانده شدن پیام</p>
-   </div>
-   <input class="switch" type="checkbox" id="readReceipts"
-    onchange="saveSetting('readReceipts',this.checked)">
-  </div>
- </div>
-
- <div class="card">
-  <strong>🌐 زبان برنامه</strong>
-  <div class="setting">
-   <div class="settinginfo">
-    <strong>زبان</strong>
-    <p>زبان فعلی رابط کاربری</p>
-   </div>
-   <select id="language" onchange="setLanguage(this.value)">
-    <option value="fa">فارسی</option>
-    <option value="en">English (در نسخه بعدی)</option>
-   </select>
-  </div>
- </div>
-
- <div class="card">
-  <strong>ℹ️ درباره چتینو</strong>
-  <p style="font-size:12px;color:var(--muted);line-height:2">
-   چتینو؛ ارتباطی ساده، سریع و دوست‌داشتنی.<br>
-   نسخه ۲.۰<br>
-   سازنده: محمد دونوقزلباش
-  </p>
- </div>
-
- <button class="btn danger" style="width:100%" onclick="logout()">
-  خروج از حساب کاربری
- </button>
+<div class="card">
+<strong>ℹ️ درباره چتینو</strong>
+<p style="font-size:12px;color:var(--muted);line-height:2">چتینو؛ ارتباطی ساده، سریع و دوست‌داشتنی.<br>نسخه ۲.۰<br>سازنده: محمد دونوقزلباش</p>
+</div>
+<button class="btn danger" style="width:100%" onclick="logout()">خروج از حساب کاربری</button>
 </section>
-
 </main>
 
 <button class="fab" onclick="page('contacts')" title="گفتگوی جدید">✎</button>
-
 <nav class="bottomnav">
- <button class="active" data-page="home" onclick="page('home')">
-  <span>💬</span>گفتگوها
- </button>
- <button data-page="contacts" onclick="page('contacts')">
-  <span>👥</span>مخاطبین
- </button>
- <button data-page="groups" onclick="page('groups')">
-  <span>📢</span>گروه‌ها
- </button>
- <button data-page="profile" onclick="page('profile')">
-  <span>👤</span>پروفایل
- </button>
- <button data-page="settings" onclick="page('settings')">
-  <span>⚙️</span>تنظیمات
- </button>
+<button class="active" data-page="home" onclick="page('home')"><span>💬</span>گفتگوها</button>
+<button data-page="contacts" onclick="page('contacts')"><span>👥</span>مخاطبین</button>
+<button data-page="groups" onclick="page('groups')"><span>📢</span>گروه‌ها</button>
+<button data-page="profile" onclick="page('profile')"><span>👤</span>پروفایل</button>
+<button data-page="settings" onclick="page('settings')"><span>⚙️</span>تنظیمات</button>
 </nav>
-
 </div>
 
-<!-- پنجره چت -->
 <div id="chat">
- <div class="chatheader">
-  <button onclick="closeChat()">⬅</button>
-  <div class="avatar" id="chatAvatar">👤</div>
-  <div>
-   <strong id="chatTitle">گفتگو</strong>
-   <div style="font-size:10px;color:var(--muted)" id="chatStatus">چتینو</div>
-  </div>
- </div>
- <div class="chatbody" id="messages"></div>
- <div class="chatinput">
-  <input id="message" placeholder="پیامت را بنویس..."
-   onkeydown="if(event.key==='Enter')send()">
-  <button class="sendbtn" onclick="send()">➤</button>
- </div>
+<div class="chatheader">
+<button onclick="closeChat()">⬅</button>
+<div class="avatar" id="chatAvatar">👤</div>
+<div>
+<strong id="chatTitle">گفتگو</strong>
+<div style="font-size:10px;color:var(--muted)" id="chatStatus">چتینو</div>
+</div>
+</div>
+<div class="chatbody" id="messages"></div>
+<div class="chatinput">
+<input id="message" placeholder="پیامت را بنویس..." onkeydown="if(event.key==='Enter')send()">
+<button class="sendbtn" onclick="send()">➤</button>
+</div>
 </div>
 
 <script>
 const API="/api/auth";
-
-let currentPhone="";
-let selected=null;
+let currentPhone="",selected=null;
 
 let people=[
- {name:"علی رضایی",emoji:"👨🏻",last:"سلام خوبی؟",time:"۱۰:۳۰",unread:2,messages:[]},
- {name:"سارا محمدی",emoji:"👩🏻",last:"سلام 🌸",time:"۱۰:۱۵",unread:1,messages:[]},
- {name:"امیر احمدی",emoji:"🧑🏻",last:"فردا می‌بینمت",time:"دیروز",unread:0,messages:[]},
- {name:"مریم",emoji:"👩🏼",last:"ممنون ❤️",time:"دیروز",unread:0,messages:[]},
- {name:"رضا کریمی",emoji:"👨🏽",last:"باشه حتماً",time:"دوشنبه",unread:0,messages:[]}
+{name:"علی رضایی",emoji:"👨🏻",last:"سلام خوبی؟",time:"۱۰:۳۰",unread:2,messages:[]},
+{name:"سارا محمدی",emoji:"👩🏻",last:"سلام 🌸",time:"۱۰:۱۵",unread:1,messages:[]},
+{name:"امیر احمدی",emoji:"🧑🏻",last:"فردا می‌بینمت",time:"دیروز",unread:0,messages:[]},
+{name:"مریم",emoji:"👩🏼",last:"ممنون ❤️",time:"دیروز",unread:0,messages:[]},
+{name:"رضا کریمی",emoji:"👨🏽",last:"باشه حتماً",time:"دوشنبه",unread:0,messages:[]}
 ];
 
 let groups=JSON.parse(localStorage.getItem("chatino_groups")||"[]");
 
 function setting(key,fallback){
- let v=localStorage.getItem("chatino_"+key);
- return v===null?fallback:JSON.parse(v);
+let v=localStorage.getItem("chatino_"+key);
+return v===null?fallback:JSON.parse(v)
 }
 
 function saveSetting(key,value){
- localStorage.setItem("chatino_"+key,JSON.stringify(value));
+localStorage.setItem("chatino_"+key,JSON.stringify(value))
 }
 
 function showScreen(id){
- document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.getElementById("application").style.display="none";
- document.getElementById("chat").style.display="none";
+document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.getElementById("application").style.display="none";
+document.getElementById("chat").style.display="none"
 }
 
 async function requestOTP(){
- let phone=document.getElementById("phone").value.trim();
- let error=document.getElementById("loginError");
- error.textContent="";
+let phone=document.getElementById("phone").value.trim();
+let error=document.getElementById("loginError");
+error.textContent="";
 
- if(!/^(09\d{9}|\+[1-9]\d{7,14})$/.test(phone)){
-  error.textContent="شماره موبایل معتبر وارد کنید.";
-  return;
- }
+if(!/^(09\d{9}|\+[1-9]\d{7,14})$/.test(phone)){
+error.textContent="شماره موبایل معتبر وارد کنید.";
+return
+}
 
- try{
-  let r=await fetch(API+"/send-otp",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({phone})
-  });
-  let d=await r.json();
-  if(!r.ok)throw Error(d.message||"ارسال پیامک ناموفق بود.");
-
-  currentPhone=phone;
-  document.getElementById("phoneText").textContent="کد ارسال شده به "+phone;
-  document.getElementById("otp").value="";
-  showScreen("verification");
- }catch(e){
-  error.textContent=e.message||"سرور پیامک هنوز راه‌اندازی نشده است.";
- }
+try{
+let r=await fetch(API+"/send-otp",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({phone})
+});
+let d=await r.json();
+if(!r.ok)throw Error(d.message||"ارسال پیامک ناموفق بود.");
+currentPhone=phone;
+document.getElementById("phoneText").textContent="کد ارسال شده به "+phone;
+document.getElementById("otp").value="";
+showScreen("verification")
+}
+catch(e){
+error.textContent=e.message||"سرور پیامک هنوز راه‌اندازی نشده است."
+}
 }
 
 async function verifyOTP(){
- let code=document.getElementById("otp").value.trim();
- let error=document.getElementById("verifyError");
- error.textContent="";
+let code=document.getElementById("otp").value.trim();
+let error=document.getElementById("verifyError");
+error.textContent="";
 
- if(!/^\d{6}$/.test(code)){
-  error.textContent="کد ۶ رقمی را وارد کنید.";
-  return;
- }
+if(!/^\d{6}$/.test(code)){
+error.textContent="کد ۶ رقمی را وارد کنید.";
+return
+}
 
- try{
-  let r=await fetch(API+"/verify-otp",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({phone:currentPhone,code})
-  });
-  let d=await r.json();
-  if(!r.ok||!d.token)throw Error(d.message||"کد تأیید صحیح نیست.");
-
-  sessionStorage.setItem("chatino_token",d.token);
-  openApplication(currentPhone);
- }catch(e){
-  error.textContent=e.message||"ارتباط با سرور برقرار نشد.";
- }
+try{
+let r=await fetch(API+"/verify-otp",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({phone:currentPhone,code})
+});
+let d=await r.json();
+if(!r.ok||!d.token)throw Error(d.message||"کد تأیید صحیح نیست.");
+sessionStorage.setItem("chatino_token",d.token);
+openApplication(currentPhone)
+}
+catch(e){
+error.textContent=e.message||"ارتباط با سرور برقرار نشد."
+}
 }
 
 function openApplication(phone){
- document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
- document.getElementById("application").style.display="block";
- document.getElementById("myPhone").textContent=phone;
- document.getElementById("myName").textContent=
-  localStorage.getItem("chatino_name")||"کاربر چتینو";
- loadSettings();
- renderChats();
- renderContacts();
- renderGroups();
- page("home");
+document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+document.getElementById("application").style.display="block";
+document.getElementById("myPhone").textContent=phone;
+document.getElementById("myName").textContent=localStorage.getItem("chatino_name")||"کاربر چتینو";
+loadSettings();
+renderChats();
+renderContacts();
+renderGroups();
+page("home")
 }
 
 function logout(){
- sessionStorage.removeItem("chatino_token");
- currentPhone="";
- selected=null;
- document.getElementById("application").style.display="none";
- showScreen("welcome");
+sessionStorage.removeItem("chatino_token");
+currentPhone="";
+selected=null;
+document.getElementById("application").style.display="none";
+showScreen("welcome")
 }
 
 function page(id){
- if(!sessionStorage.getItem("chatino_token"))return;
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll(".bottomnav button").forEach(x=>{
-  x.classList.toggle("active",x.dataset.page===id);
- });
- if(id==="contacts")renderContacts();
- if(id==="groups")renderGroups();
+if(!sessionStorage.getItem("chatino_token"))return;
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll(".bottomnav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
+if(id==="contacts")renderContacts();
+if(id==="groups")renderGroups()
 }
 
 function renderChats(){
- let q=document.getElementById("search").value.trim().toLowerCase();
- let list=people.map((p,i)=>({...p,i}))
-  .filter(p=>p.name.toLowerCase().includes(q)||p.last.toLowerCase().includes(q));
+let q=document.getElementById("search").value.trim().toLowerCase();
+let list=people.map((p,i)=>({...p,i})).filter(p=>p.name.toLowerCase().includes(q)||p.last.toLowerCase().includes(q));
 
- document.getElementById("chats").innerHTML=list.length?list.map(p=>`
- <div class="chatitem" onclick="openChat(${p.i})">
-  <div class="avatar ${p.i<2?'online':''}">${p.emoji}</div>
-  <div class="chatinfo">
-   <div class="chatname">${escapeHTML(p.name)}</div>
-   <div class="lastmsg">${escapeHTML(p.last)}</div>
-  </div>
-  <div class="chatmeta">
-   ${p.time}
-   ${p.unread?`<br><span class="unread">${p.unread}</span>`:""}
-  </div>
- </div>`).join(""):'<div class="empty">گفتگویی پیدا نشد</div>';
+document.getElementById("chats").innerHTML=list.length?list.map(p=>`<div class="chatitem" onclick="openChat(${p.i})"><div class="avatar ${p.i<2?'online':''}">${p.emoji}</div><div class="chatinfo"><div class="chatname">${escapeHTML(p.name)}</div><div class="lastmsg">${escapeHTML(p.last)}</div></div><div class="chatmeta">${p.time}${p.unread?`<br><span class="unread">${p.unread}</span>`:""}</div></div>`).join(""):'<div class="empty">گفتگویی پیدا نشد</div>'
 }
 
 function renderContacts(){
- document.getElementById("contactsList").innerHTML=people.map((p,i)=>`
- <div class="chatitem" onclick="openChat(${i})">
-  <div class="avatar">${p.emoji}</div>
-  <div class="chatinfo">
-   <div class="chatname">${escapeHTML(p.name)}</div>
-   <div class="lastmsg">شروع گفتگو</div>
-  </div>
-  <span style="color:var(--blue)">›</span>
- </div>`).join("");
+document.getElementById("contactsList").innerHTML=people.map((p,i)=>`<div class="chatitem" onclick="openChat(${i})"><div class="avatar">${p.emoji}</div><div class="chatinfo"><div class="chatname">${escapeHTML(p.name)}</div><div class="lastmsg">شروع گفتگو</div></div><span style="color:var(--blue)">›</span></div>`).join("")
 }
 
 function openChat(i){
- if(!sessionStorage.getItem("chatino_token"))return;
- selected=i;
- people[i].unread=0;
- document.getElementById("chatTitle").textContent=people[i].name;
- document.getElementById("chatAvatar").textContent=people[i].emoji;
- document.getElementById("chatStatus").textContent=
-  setting("online",true)?"چتینو":"گفتگو";
- document.getElementById("chat").style.display="flex";
- renderMessages();
- renderChats();
+if(!sessionStorage.getItem("chatino_token"))return;
+selected=i;
+people[i].unread=0;
+document.getElementById("chatTitle").textContent=people[i].name;
+document.getElementById("chatAvatar").textContent=people[i].emoji;
+document.getElementById("chatStatus").textContent=setting("online",true)?"چتینو":"گفتگو";
+document.getElementById("chat").style.display="flex";
+renderMessages();
+renderChats()
 }
 
 function closeChat(){
- document.getElementById("chat").style.display="none";
+document.getElementById("chat").style.display="none"
 }
 
 function renderMessages(){
- if(selected===null)return;
- document.getElementById("messages").innerHTML=
- people[selected].messages.map(m=>`
- <div class="msg ${m.mine?'mine':''}">
-  ${escapeHTML(m.text)}
-  <small>${m.time||"اکنون"}</small>
- </div>`).join("");
- let box=document.getElementById("messages");
- box.scrollTop=box.scrollHeight;
+if(selected===null)return;
+document.getElementById("messages").innerHTML=people[selected].messages.map(m=>`<div class="msg ${m.mine?'mine':''}">${escapeHTML(m.text)}<small>${m.time||"اکنون"}</small></div>`).join("");
+let box=document.getElementById("messages");
+box.scrollTop=box.scrollHeight
 }
 
 function send(){
- let input=document.getElementById("message");
- let t=input.value.trim();
- if(!t||selected===null)return;
-
- people[selected].messages.push({text:t,mine:true,time:"اکنون"});
- people[selected].last=t;
- people[selected].time="اکنون";
- input.value="";
- renderMessages();
- renderChats();
+let input=document.getElementById("message");
+let t=input.value.trim();
+if(!t||selected===null)return;
+people[selected].messages.push({text:t,mine:true,time:"اکنون"});
+people[selected].last=t;
+people[selected].time="اکنون";
+input.value="";
+renderMessages();
+renderChats()
 }
 
 function addGroup(){
- let input=document.getElementById("groupName");
- let name=input.value.trim();
- if(!name)return;
-
- groups.push(name);
- localStorage.setItem("chatino_groups",JSON.stringify(groups));
- input.value="";
- renderGroups();
+let input=document.getElementById("groupName");
+let name=input.value.trim();
+if(!name)return;
+groups.push(name);
+localStorage.setItem("chatino_groups",JSON.stringify(groups));
+input.value="";
+renderGroups()
 }
 
 function renderGroups(){
- document.getElementById("groupsList").innerHTML=
- groups.length?groups.map(g=>`
- <div class="chatitem">
-  <div class="avatar">👥</div>
-  <div class="chatinfo"><strong>${escapeHTML(g)}</strong>
-   <div class="lastmsg">گروه چتینو</div></div>
- </div>`).join(""):'<div class="empty">هنوز گروهی نساخته‌اید.</div>';
+document.getElementById("groupsList").innerHTML=groups.length?groups.map(g=>`<div class="chatitem"><div class="avatar">👥</div><div class="chatinfo"><strong>${escapeHTML(g)}</strong><div class="lastmsg">گروه چتینو</div></div></div>`).join(""):'<div class="empty">هنوز گروهی نساخته‌اید.</div>'
 }
 
 function changeName(){
- let n=document.getElementById("newName").value.trim();
- if(!n)return;
- localStorage.setItem("chatino_name",n);
- document.getElementById("myName").textContent=n;
- document.getElementById("newName").value="";
- alert("نام پروفایل ذخیره شد.");
+let n=document.getElementById("newName").value.trim();
+if(!n)return;
+localStorage.setItem("chatino_name",n);
+document.getElementById("myName").textContent=n;
+document.getElementById("newName").value="";
+alert("نام پروفایل ذخیره شد.")
 }
 
 function setDark(on){
- document.body.classList.toggle("dark",on);
- saveSetting("dark",on);
- document.getElementById("darkMode").checked=on;
+document.body.classList.toggle("dark",on);
+saveSetting("dark",on);
+document.getElementById("darkMode").checked=on
 }
 
 function setFont(value){
- document.documentElement.style.setProperty("--font",value+"px");
- saveSetting("font",value);
+document.documentElement.style.setProperty("--font",value+"px");
+saveSetting("font",value)
 }
 
 async function setNotifications(on){
- if(on&&!("Notification" in window)){
-  alert("این مرورگر از اعلان پشتیبانی نمی‌کند.");
-  document.getElementById("notifications").checked=false;
-  return;
- }
- if(on&&Notification.permission!=="granted"){
-  let permission=await Notification.requestPermission();
-  if(permission!=="granted"){
-   document.getElementById("notifications").checked=false;
-   alert("اجازه اعلان داده نشد.");
-   return;
-  }
- }
- saveSetting("notifications",on);
+if(on&&!("Notification"in window)){
+alert("این مرورگر از اعلان پشتیبانی نمی‌کند.");
+document.getElementById("notifications").checked=false;
+return
+}
+if(on&&Notification.permission!=="granted"){
+let permission=await Notification.requestPermission();
+if(permission!=="granted"){
+document.getElementById("notifications").checked=false;
+alert("اجازه اعلان داده نشد.");
+return
+}
+}
+saveSetting("notifications",on)
 }
 
 function setLanguage(value){
- saveSetting("language",value);
- if(value==="en"){
-  alert("زبان انگلیسی در نسخه بعدی به رابط کامل اضافه خواهد شد. فعلاً رابط فارسی فعال است.");
-  document.getElementById("language").value="fa";
-  saveSetting("language","fa");
- }
+saveSetting("language",value);
+if(value==="en"){
+alert("زبان انگلیسی در نسخه بعدی به رابط کامل اضافه خواهد شد. فعلاً رابط فارسی فعال است.");
+document.getElementById("language").value="fa";
+saveSetting("language","fa")
+}
 }
 
 function loadSettings(){
- let dark=setting("dark",false);
- document.body.classList.toggle("dark",dark);
- document.getElementById("darkMode").checked=dark;
-
- let font=setting("font",15);
- document.getElementById("fontSize").value=font;
- document.documentElement.style.setProperty("--font",font+"px");
-
- ["sound","online","readReceipts","notifications"].forEach(k=>{
-  document.getElementById(k).checked=setting(k,k==="online"||k==="readReceipts");
- });
-
- document.getElementById("language").value=setting("language","fa");
+let dark=setting("dark",false);
+document.body.classList.toggle("dark",dark);
+document.getElementById("darkMode").checked=dark;
+let font=setting("font",15);
+document.getElementById("fontSize").value=font;
+document.documentElement.style.setProperty("--font",font+"px");
+["sound","online","readReceipts","notifications"].forEach(k=>{
+document.getElementById(k).checked=setting(k,k==="online"||k==="readReceipts")
+});
+document.getElementById("language").value=setting("language","fa")
 }
 
 function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
 }
-
 </script>
 </body>
 </html>
